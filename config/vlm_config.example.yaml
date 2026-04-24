@@ -1,0 +1,38 @@
+# 复制为 vlm.yaml（或任意路径），按你的部署修改。
+# 依赖 OpenAI 兼容的 POST {base_url}{chat_path}，例如 vLLM / SGLang / LMDeploy 等。
+
+api:
+  # 服务根路径，通常含 /v1；末尾不要多余斜杠
+  base_url: "http://127.0.0.1:8000/v1"
+  # 与 base_url 拼接；常见为 /chat/completions
+  chat_path: "/chat/completions"
+  # 留空则不发送 Authorization；否则 Bearer
+  api_key: ""
+  timeout_sec: 180
+  verify_tls: true
+
+model:
+  # 部署里登记的模型名 / id
+  name: "Qwen3.5-VL"
+
+# 默认系统提示；单次调用也可在代码里覆盖
+system_prompt: "You are a helpful vision-language assistant."
+
+# 图像送入 VLM 前的处理（Reachy get_frame() 为 BGR，vlm_client 会再转为 RGB）
+image:
+  jpeg_quality: 85
+  # 最长边像素，0 表示不缩放（大图会拖慢推理）
+  max_side: 1024
+
+# OpenAI 兼容的生成参数；按需增删，会并入请求 JSON 顶层
+generation:
+  max_tokens: 512
+  temperature: 0.7
+  top_p: 0.9
+  stream: false
+  # frequency_penalty: 0.0
+  # presence_penalty: 0.0
+  # stop: null
+
+# 若服务端需要额外顶层字段，可写在这里（字典会深度合并进请求体）
+extra_request: {}

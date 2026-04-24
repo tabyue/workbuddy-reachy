@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+.env
+.DS_Store
+.cursor/
+.workbuddy/
+
+# 本地 VLM 密钥与地址，勿提交；保留 example 即可
+config/vlm.yaml
+
+# 官方 SDK 仓库请本地单独 clone 或 `pip install reachy-mini`，避免重复整库提交
+reachy_mini/

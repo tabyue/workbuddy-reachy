@@ -1,0 +1,10 @@
+# 与 head_follow_person / vlm_client 常见组合；reachy_mini 请按官方方式安装
+numpy
+opencv-python
+mediapipe
+gTTS
+soundfile
+scipy
+Pillow
+requests
+PyYAML
